@@ -34,10 +34,14 @@ th{font-size:10px;font-weight:800;text-transform:uppercase;color:#fff;padding:7p
 thead .st{z-index:15}
 tr:nth-child(even) td,tr:nth-child(even) .st{background:#f8fafc}
 td input{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;font-weight:600;text-align:center;background:#fff}
-.cd{min-width:118px}.cv{min-width:115px}.cr{min-width:86px}.cl{min-width:115px;font-weight:800;color:#065f46;text-align:right;padding-right:6px}.cg{min-width:130px}.cg input{text-align:left;font-weight:400}.ca{min-width:52px}
+.cd{min-width:138px}
+.cv{min-width:128px}.cv input{text-align:right;padding-right:8px}
+.cr{min-width:86px}
+.cl{min-width:118px;font-weight:800;color:#065f46;text-align:right;padding-right:8px}
+.cg{min-width:130px}.cg input{text-align:left;font-weight:400}.ca{min-width:52px}
 .bdel{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer}
 .sg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}
-@media(min-width:640px){.sg{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr 1fr!important}}
+@media(min-width:640px){.fg{grid-template-columns:1fr 1fr!important}}
 .sb{border-radius:9px;padding:9px;border:1px solid #e2e8f0;background:#f8fafc}
 .sb.a{background:#fffbeb;border-color:#fde68a}.sb.b{background:#eff6ff;border-color:#bfdbfe}
 .sl{font-size:11px;color:#64748b;font-weight:700}.sv{font-size:16px;font-weight:800;margin-top:3px}
@@ -52,7 +56,7 @@ td input{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-radius:6px;f
 <body>
 <header>
   <div class="htop">
-    <div class="brand"><div class="bico">💱</div><div><h1>Sổ Đổi Tiền VND–LAK</h1><p>Tự điền ngày tháng & tỉ giá • Chạy offline 100%</p></div></div>
+    <div class="brand"><div class="bico">💱</div><div><h1>Sổ Đổi Tiền VND–LAK</h1><p>Công thức: VND ÷ Tỉ giá = LAK • Tự thêm dấu phẩy</p></div></div>
   </div>
   <div class="acts">
     <button class="be" onclick="exJ()">📤 Xuất JSON</button>
@@ -65,19 +69,19 @@ td input{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-radius:6px;f
 <div class="wrap">
   <section class="card">
     <div class="ch">
-      <div><h2>Bảng Theo Dõi Đổi Tiền</h2><p>Ô ngày & tỉ giá để trống tự điền. Thành tiền LAK tự tính.</p></div>
+      <div><h2>Bảng Theo Dõi Đổi Tiền</h2><p>Bấm chọn nhanh lịch ngày. Số VND tự thêm dấu phẩy.</p></div>
       <div class="bgrp">
         <button class="baddTop" onclick="addR()">+ Thêm dòng</button>
         <button class="bclr" onclick="clr()">Xóa trắng</button>
       </div>
     </div>
     <div class="tw"><table>
-      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t2">Số tiền VND</th><th class="t3">Tỉ giá</th><th class="t4">Số tiền LAK nhận</th><th class="t5">Nơi đổi / Ghi chú</th><th class="t6">Xóa</th></tr></thead>
+      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t2">Số tiền VND</th><th class="t3">Tỉ giá (÷)</th><th class="t4">Số tiền LAK nhận</th><th class="t5">Nơi đổi / Ghi chú</th><th class="t6">Xóa</th></tr></thead>
       <tbody id="tb"></tbody>
     </table></div>
   </section>
   <section class="card">
-    <div class="ch"><div><h2>📊 Thống Kê Tổng Hợp</h2><p>Tự động tính theo toàn bộ các dòng đã nhập</p></div></div>
+    <div class="ch"><div><h2>📊 Thống Kê Tổng Hợp</h2><p>Tỉ giá TB = Tổng VND ÷ Tổng LAK</p></div></div>
     <div class="sg">
       <div class="sb b"><div class="sl">Số lượt đổi</div><div class="sv" id="sCnt">0 lần</div></div>
       <div class="sb a"><div class="sl">Tỉ giá trung bình</div><div class="sv" id="sAvg">0</div></div>
@@ -89,17 +93,26 @@ td input{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-radius:6px;f
   </section>
 </div>
 <script>
-const KEY='doi_tien_vnd_lak_v1',$=id=>document.getElementById(id);
+const KEY='doi_tien_vnd_lak_v2',$=id=>document.getElementById(id);
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-const pN=v=>{let n=parseFloat(String(v||'').trim().replace(',','.').replace(/[^\d.-]/g,''));return isNaN(n)?0:n};
+const pVnd=v=>{let s=String(v||'').replace(/[^\d]/g,'');return s?parseInt(s,10):0};
+const pRate=v=>{let n=parseFloat(String(v||'').trim().replace(',','.').replace(/[^\d.-]/g,''));return isNaN(n)?0:n};
 const fM=n=>Math.round(n||0).toLocaleString('en-US');
-const fD=n=>(Math.round((n||0)*1000)/1000).toString().replace('.',',');
+const fD=n=>(Math.round((n||0)*1000)/1000).toString();
 const esc=s=>String(s||'').replace(/"/g,'&quot;');
+const calcLak=(v,r)=>(v>0&&r>0)?(v/r):0;
+function toIsoDate(s){
+  if(!s)return'';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  let m=String(s).match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if(m)return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  return'';
+}
 function mkRow(){return{d:'',v:'',r:'',n:''}}
 let rows=[];
 function load(){
-  let raw=localStorage.getItem(KEY);
-  if(raw)try{let x=JSON.parse(raw);if(Array.isArray(x)&&x.length)rows=x}catch(e){}
+  let raw=localStorage.getItem(KEY)||localStorage.getItem('doi_tien_vnd_lak_v1');
+  if(raw)try{let x=JSON.parse(raw);if(Array.isArray(x)&&x.length){rows=x.map(o=>({d:toIsoDate(o.d),v:o.v?fM(pVnd(o.v)):'',r:o.r||'',n:o.n||''}))}}catch(e){}
   if(!rows.length){for(let i=0;i<10;i++)rows.push(mkRow())}
   render();sum();
 }
@@ -107,14 +120,23 @@ function save(){localStorage.setItem(KEY,JSON.stringify(rows));sum()}
 function render(){
   let h='';
   rows.forEach((x,i)=>{
-    let lak=pN(x.v)*pN(x.r);
-    h+=`<tr><td class="st">${i+1}</td><td class="cd"><input type="text" placeholder="dd/mm/yyyy" value="${esc(x.d)}" oninput="u(${i},'d',this.value)"/></td><td class="cv"><input type="text" inputmode="numeric" placeholder="0" value="${esc(x.v)}" oninput="u(${i},'v',this.value)"/></td><td class="cr"><input type="text" inputmode="decimal" placeholder="" value="${esc(x.r)}" oninput="u(${i},'r',this.value)"/></td><td class="cl" id="lk${i}">${lak>0?fM(lak):0}</td><td class="cg"><input type="text" placeholder="..." value="${esc(x.n)}" oninput="u(${i},'n',this.value)"/></td><td class="ca"><button class="bdel" onclick="del(${i})">Xóa</button></td></tr>`;
+    let v=pVnd(x.v),r=pRate(x.r),lak=calcLak(v,r);
+    h+=`<tr><td class="st">${i+1}</td><td class="cd"><input type="date" value="${esc(x.d)}" oninput="u(${i},'d',this.value)" onchange="u(${i},'d',this.value)"/></td><td class="cv"><input type="text" inputmode="numeric" placeholder="0" value="${v>0?fM(v):''}" oninput="uVnd(${i},this)"/></td><td class="cr"><input type="text" inputmode="decimal" placeholder="" value="${esc(x.r)}" oninput="u(${i},'r',this.value)"/></td><td class="cl" id="lk${i}">${lak>0?fM(lak):0}</td><td class="cg"><input type="text" placeholder="..." value="${esc(x.n)}" oninput="u(${i},'n',this.value)"/></td><td class="ca"><button class="bdel" onclick="del(${i})">Xóa</button></td></tr>`;
   });
   $('tb').innerHTML=h;
 }
+function uVnd(i,el){
+  let raw=el.value.replace(/[^\d]/g,'');
+  let fmt=raw?parseInt(raw,10).toLocaleString('en-US'):'';
+  el.value=fmt;
+  rows[i].v=fmt;
+  let lak=calcLak(pVnd(fmt),pRate(rows[i].r)),lkEl=$('lk'+i);
+  if(lkEl)lkEl.textContent=lak>0?fM(lak):0;
+  save();
+}
 function u(i,f,v){
   rows[i][f]=v;
-  let lak=pN(rows[i].v)*pN(rows[i].r),el=$('lk'+i);
+  let lak=calcLak(pVnd(rows[i].v),pRate(rows[i].r)),el=$('lk'+i);
   if(el)el.textContent=lak>0?fM(lak):0;
   save();
 }
@@ -131,13 +153,13 @@ function clr(){
 function sum(){
   let cnt=0,tv=0,tl=0;
   rows.forEach(x=>{
-    let v=pN(x.v),r=pN(x.r),l=v*r;
+    let v=pVnd(x.v),r=pRate(x.r),l=calcLak(v,r);
     if(v>0||l>0||x.d.trim()){cnt++;tv+=v;tl+=l}
   });
   $('sCnt').textContent=cnt+' lần';
   $('sVnd').textContent=fM(tv)+' VND';
   $('sLak').textContent=fM(tl)+' LAK';
-  $('sAvg').textContent=tv>0?fD(tl/tv):'0';
+  $('sAvg').textContent=tl>0?fD(tv/tl):'0';
 }
 function dl(txt,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
 function exJ(){dl(JSON.stringify(rows,null,2),'so_doi_tien_vnd_lak.json','application/json')}
@@ -147,8 +169,10 @@ function imJ(e){
   rd.onload=ev=>{
     try{
       let x=JSON.parse(ev.target.result);
-      if(Array.isArray(x)&&x.length){rows=x;save();render();alert('Nhập thành công!')}
-      else alert('File sai định dạng!');
+      if(Array.isArray(x)&&x.length){
+        rows=x.map(o=>({d:toIsoDate(o.d),v:o.v?fM(pVnd(o.v)):'',r:o.r||'',n:o.n||''}));
+        save();render();alert('Nhập thành công!');
+      }else alert('File sai định dạng!');
     }catch(err){alert('Không đọc được file!')}
   };
   rd.readAsText(f);e.target.value='';
@@ -156,9 +180,9 @@ function imJ(e){
 function exC(){
   let L=['STT,NgayThangNam,SoTienVND,TiGia,SoTienLAK,GhiChu'];
   rows.forEach((x,i)=>{
-    let v=pN(x.v),r=pN(x.r);
+    let v=pVnd(x.v),r=pRate(x.r),l=calcLak(v,r);
     if(x.d.trim()||v>0||r>0||x.n.trim()){
-      L.push(`${i+1},"${(x.d||'').replace(/"/g,'""')}","${x.v}","${x.r}",${Math.round(v*r)},"${(x.n||'').replace(/"/g,'""')}"`);
+      L.push(`${i+1},"${x.d}","${v}","${x.r}",${Math.round(l)},"${(x.n||'').replace(/"/g,'""')}"`);
     }
   });
   dl('\uFEFF'+L.join('\n'),'so_doi_tien_vnd_lak.csv','text/csv;charset=utf-8;');
