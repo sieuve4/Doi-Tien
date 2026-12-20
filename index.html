@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Sổ Đổi Tiền VND–LAK</title>
+<meta name="theme-color" content="#0f172a"/>
+<link rel="manifest" href="./manifest.json"/>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f1f5f9;color:#0f172a;padding-bottom:24px}
+header{background:#0f172a;color:#fff;padding:12px;position:sticky;top:0;z-index:40}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px}
+.bico{width:34px;height:34px;border-radius:8px;background:#0f766e;display:flex;align-items:center;justify-content:center;font-size:18px}
+.brand h1{margin:0;font-size:15px}
+.brand p{margin:2px 0 0;font-size:11px;color:#94a3b8}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.acts button{border:0;border-radius:7px;padding:8px 2px;font-size:11px;font-weight:700;color:#fff;cursor:pointer}
+.be{background:#2563eb}.bi{background:#334155}.bc{background:#059669}.bp{background:#f8fafc;color:#0f172a!important}
+.wrap{padding:10px;max-width:1100px;margin:auto}
+.card{background:#fff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;margin-bottom:12px}
+.ch{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e2e8f0}
+.ch h2{margin:0;font-size:14px}.ch p{margin:2px 0 0;font-size:11px;color:#64748b}
+.bgrp{display:flex;gap:6px}
+.baddTop{background:#0f766e;color:#fff;border:0;padding:6px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.bclr{background:#fff1f2;color:#be123c;border:1px solid #fecdd3;padding:6px 9px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+th,td{border-bottom:1px solid #e2e8f0;border-right:1px solid #e2e8f0;padding:5px 4px;text-align:center;vertical-align:middle}
+th{font-size:10px;font-weight:800;text-transform:uppercase;color:#fff;padding:7px 5px;white-space:nowrap}
+.t1{background:#0f172a}.t2{background:#1e3a8a}.t3{background:#b45309}.t4{background:#065f46}.t5{background:#475569}.t6{background:#9f1239}
+.st{position:sticky;left:0;z-index:10;background:#fff;font-weight:800;min-width:36px;border-right:2px solid #cbd5e1}
+thead .st{z-index:15}
+tr:nth-child(even) td,tr:nth-child(even) .st{background:#f8fafc}
+td input{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;font-weight:600;text-align:center;background:#fff}
+.cd{min-width:118px}.cv{min-width:115px}.cr{min-width:86px}.cl{min-width:115px;font-weight:800;color:#065f46;text-align:right;padding-right:6px}.cg{min-width:130px}.cg input{text-align:left;font-weight:400}.ca{min-width:52px}
+.bdel{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}
+@media(min-width:640px){.sg{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr 1fr!important}}
+.sb{border-radius:9px;padding:9px;border:1px solid #e2e8f0;background:#f8fafc}
+.sb.a{background:#fffbeb;border-color:#fde68a}.sb.b{background:#eff6ff;border-color:#bfdbfe}
+.sl{font-size:11px;color:#64748b;font-weight:700}.sv{font-size:16px;font-weight:800;margin-top:3px}
+.fg{display:grid;grid-template-columns:1fr;gap:8px;padding:0 10px 12px}
+.fc{border-radius:10px;padding:11px;color:#fff}
+.fv{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}.fl{background:linear-gradient(135deg,#0f766e,#065f46)}
+.ft{font-size:11px;font-weight:700;opacity:.9}.fm{font-size:20px;font-weight:800;margin:4px 0}
+.hide{display:none!important}
+@media print{.acts,.bgrp,.bdel{display:none!important}header,.st{position:static}.tw{overflow:visible}body{background:#fff;padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="htop">
+    <div class="brand"><div class="bico">💱</div><div><h1>Sổ Đổi Tiền VND–LAK</h1><p>Tự điền ngày tháng & tỉ giá • Chạy offline 100%</p></div></div>
+  </div>
+  <div class="acts">
+    <button class="be" onclick="exJ()">📤 Xuất JSON</button>
+    <button class="bi" onclick="imp.click()">📥 Nhập JSON</button>
+    <button class="bc" onclick="exC()">📊 Xuất CSV</button>
+    <button class="bp" onclick="print()">🖨️ In bảng</button>
+    <input type="file" id="imp" accept=".json" class="hide" onchange="imJ(event)"/>
+  </div>
+</header>
+<div class="wrap">
+  <section class="card">
+    <div class="ch">
+      <div><h2>Bảng Theo Dõi Đổi Tiền</h2><p>Ô ngày & tỉ giá để trống tự điền. Thành tiền LAK tự tính.</p></div>
+      <div class="bgrp">
+        <button class="baddTop" onclick="addR()">+ Thêm dòng</button>
+        <button class="bclr" onclick="clr()">Xóa trắng</button>
+      </div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t2">Số tiền VND</th><th class="t3">Tỉ giá</th><th class="t4">Số tiền LAK nhận</th><th class="t5">Nơi đổi / Ghi chú</th><th class="t6">Xóa</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+  </section>
+  <section class="card">
+    <div class="ch"><div><h2>📊 Thống Kê Tổng Hợp</h2><p>Tự động tính theo toàn bộ các dòng đã nhập</p></div></div>
+    <div class="sg">
+      <div class="sb b"><div class="sl">Số lượt đổi</div><div class="sv" id="sCnt">0 lần</div></div>
+      <div class="sb a"><div class="sl">Tỉ giá trung bình</div><div class="sv" id="sAvg">0</div></div>
+    </div>
+    <div class="fg">
+      <div class="fc fv"><div class="ft">TỔNG VND ĐÃ ĐỔI</div><div class="fm" id="sVnd">0 VND</div></div>
+      <div class="fc fl"><div class="ft">TỔNG LAK NHẬN ĐƯỢC</div><div class="fm" id="sLak">0 LAK</div></div>
+    </div>
+  </section>
+</div>
+<script>
+const KEY='doi_tien_vnd_lak_v1',$=id=>document.getElementById(id);
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const pN=v=>{let n=parseFloat(String(v||'').trim().replace(',','.').replace(/[^\d.-]/g,''));return isNaN(n)?0:n};
+const fM=n=>Math.round(n||0).toLocaleString('en-US');
+const fD=n=>(Math.round((n||0)*1000)/1000).toString().replace('.',',');
+const esc=s=>String(s||'').replace(/"/g,'&quot;');
+function mkRow(){return{d:'',v:'',r:'',n:''}}
+let rows=[];
+function load(){
+  let raw=localStorage.getItem(KEY);
+  if(raw)try{let x=JSON.parse(raw);if(Array.isArray(x)&&x.length)rows=x}catch(e){}
+  if(!rows.length){for(let i=0;i<10;i++)rows.push(mkRow())}
+  render();sum();
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(rows));sum()}
+function render(){
+  let h='';
+  rows.forEach((x,i)=>{
+    let lak=pN(x.v)*pN(x.r);
+    h+=`<tr><td class="st">${i+1}</td><td class="cd"><input type="text" placeholder="dd/mm/yyyy" value="${esc(x.d)}" oninput="u(${i},'d',this.value)"/></td><td class="cv"><input type="text" inputmode="numeric" placeholder="0" value="${esc(x.v)}" oninput="u(${i},'v',this.value)"/></td><td class="cr"><input type="text" inputmode="decimal" placeholder="" value="${esc(x.r)}" oninput="u(${i},'r',this.value)"/></td><td class="cl" id="lk${i}">${lak>0?fM(lak):0}</td><td class="cg"><input type="text" placeholder="..." value="${esc(x.n)}" oninput="u(${i},'n',this.value)"/></td><td class="ca"><button class="bdel" onclick="del(${i})">Xóa</button></td></tr>`;
+  });
+  $('tb').innerHTML=h;
+}
+function u(i,f,v){
+  rows[i][f]=v;
+  let lak=pN(rows[i].v)*pN(rows[i].r),el=$('lk'+i);
+  if(el)el.textContent=lak>0?fM(lak):0;
+  save();
+}
+function addR(){rows.push(mkRow());render();save()}
+function del(i){
+  if(rows.length<=1){rows[0]=mkRow()}else{rows.splice(i,1)}
+  render();save();
+}
+function clr(){
+  if(!confirm('Xóa trắng toàn bộ sổ đổi tiền?'))return;
+  rows=[];for(let i=0;i<10;i++)rows.push(mkRow());
+  render();save();
+}
+function sum(){
+  let cnt=0,tv=0,tl=0;
+  rows.forEach(x=>{
+    let v=pN(x.v),r=pN(x.r),l=v*r;
+    if(v>0||l>0||x.d.trim()){cnt++;tv+=v;tl+=l}
+  });
+  $('sCnt').textContent=cnt+' lần';
+  $('sVnd').textContent=fM(tv)+' VND';
+  $('sLak').textContent=fM(tl)+' LAK';
+  $('sAvg').textContent=tv>0?fD(tl/tv):'0';
+}
+function dl(txt,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function exJ(){dl(JSON.stringify(rows,null,2),'so_doi_tien_vnd_lak.json','application/json')}
+function imJ(e){
+  let f=e.target.files[0];if(!f)return;
+  let rd=new FileReader();
+  rd.onload=ev=>{
+    try{
+      let x=JSON.parse(ev.target.result);
+      if(Array.isArray(x)&&x.length){rows=x;save();render();alert('Nhập thành công!')}
+      else alert('File sai định dạng!');
+    }catch(err){alert('Không đọc được file!')}
+  };
+  rd.readAsText(f);e.target.value='';
+}
+function exC(){
+  let L=['STT,NgayThangNam,SoTienVND,TiGia,SoTienLAK,GhiChu'];
+  rows.forEach((x,i)=>{
+    let v=pN(x.v),r=pN(x.r);
+    if(x.d.trim()||v>0||r>0||x.n.trim()){
+      L.push(`${i+1},"${(x.d||'').replace(/"/g,'""')}","${x.v}","${x.r}",${Math.round(v*r)},"${(x.n||'').replace(/"/g,'""')}"`);
+    }
+  });
+  dl('\uFEFF'+L.join('\n'),'so_doi_tien_vnd_lak.csv','text/csv;charset=utf-8;');
+}
+load();
+</script>
+</body>
+</html>
