@@ -34,7 +34,7 @@ jobs:
           [ -f manifest.json ] && cp manifest.json www/ || true
           [ -f sw.js ] && cp sw.js www/ || true
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/filesystem @capacitor/share
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
           npx cap init "$APP_NAME" "$APP_ID" --web-dir=www
           npx cap add android
           npx cap sync android
@@ -49,16 +49,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: doi-tien-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Build Debug APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: so-doi-tien-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
